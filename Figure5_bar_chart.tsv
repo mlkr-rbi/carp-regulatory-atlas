@@ -1,0 +1,9 @@
+subgenome	category	count	pct
+A	Non-orthologous PADREs	40777	33.4
+A	Orthologous regions	28968	23.7
+A	Orthologous PADREs	17922	14.7
+A	Orthologous and homologous PADREs	34335	28.1
+B	Non-orthologous PADREs	43234	32.7
+B	Orthologous regions	32888	24.9
+B	Orthologous PADREs	21866	16.5
+B	Orthologous and homologous PADREs	34286	25.9

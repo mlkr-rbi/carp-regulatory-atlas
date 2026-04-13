@@ -1,0 +1,16 @@
+# Figure 4 - Approximate values extracted from graphs
+# Panel b: Total number and % of PADREs by subgenome (not stage-specific)
+# Panel d: JSD heatmap (projections x peaks)
+# Panel e: Divergence (JSD) line graph across stages
+# Panel f: Total number and % of homeologous PADREs and regions across stages
+# Panel g: Bubble plot (Enhancer and TSS enrichment across stages)
+
+## Panel_b - Total number by subgenome
+Subgenome	Homeologous_PADREs	Homeologous_regions	Singleton_PADREs
+A	65000	45000	25000
+B	60000	50000	25000
+
+## Panel_b - Percentage by subgenome
+Subgenome	Homeologous_PADREs_pct	Homeologous_regions_pct	Singleton_PADREs_pct
+A	50	25	25
+B	45	30	25
