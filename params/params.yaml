@@ -1,0 +1,193 @@
+###############################################################################
+# params.yaml - single source of truth for input file locations + parameters
+###############################################################################
+# Every entry under `inputs:` is either:
+#   - a URL (http/https/ftp) — downloaded on first use into data/_cache/
+#   - a repo-relative local path — read directly
+#
+# To switch to fully offline mode, download the files listed here into `data/`
+# (or anywhere on disk) and replace the URL strings with the matching local
+# paths. No script changes are needed.
+#
+# Tag legend in the comments:
+#   [hub]     hosted on the Carp UCSC track hub
+#             https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/
+#   [depot]   hosted (or to be hosted) at
+#             http://data.genereg.net/damir/CarpDevMaps/
+#   [public]  hosted on another public mirror (Ensembl, danio-code, zel.irb.hr)
+###############################################################################
+
+trackhub_base: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1"
+depot_base:    "http://data.genereg.net/damir/CarpDevMaps"
+
+inputs:
+
+  # --- ChromHMM model & segmentation ----------------------------------------
+  chromhmm_emissions:
+    "http://data.genereg.net/damir/CarpDevMaps/emissions_10.txt"          # [depot]
+
+  # ChromHMM dense segmentation per stage (bigBed 9 on the hub).
+  chromhmm_dense_bb:
+    Dome:     "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S15_CRHMMdense.bb"   # [hub]
+    Shield:   "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S19_CRHMMdense.bb"   # [hub]
+    Esomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S23_CRHMMdense.bb"   # [hub]
+    Msomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S27_CRHMMdense.bb"   # [hub]
+    Lsomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S28_CRHMMdense.bb"   # [hub]
+    PreHatch: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S33_CRHMMdense.bb"   # [hub]
+
+  # Per-stage PADRE calls (bigBed on the hub).
+  padres_bb:
+    Dome:     "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S15_PADREs.bb"      # [hub]
+    Shield:   "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S19_PADREs.bb"      # [hub]
+    Esomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S23_PADREs.bb"      # [hub]
+    Msomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S27_PADREs.bb"      # [hub]
+    Lsomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S28_PADREs.bb"      # [hub]
+    PreHatch: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S33_PADREs.bb"      # [hub]
+
+  # --- ATAC-seq (per-stage merged-library bigWig) ---------------------------
+  # Scripts originally read nf-core `*.mLb.clN.bigWig` files; hub exposes
+  # per-replicate tracks. REP1 reproduces the published heatmaps.
+  atac_bigwigs:
+    Dome:     "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ATACseq/S15_Dome_REP1.bw"           # [hub]
+    Shield:   "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ATACseq/S19_Shield_REP1.bw"         # [hub]
+    Esomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ATACseq/S23_EarlySom_REP1.bw"       # [hub]
+    Msomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ATACseq/S27_MidSom_REP1.bw"         # [hub]
+    Lsomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ATACseq/S28_LateSom_REP1.bw"        # [hub]
+    PreHatch: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ATACseq/S33_Prehatch_REP1.bw"       # [hub]
+
+  # --- ChIP-seq (H3K4me3 / H3K27ac / H3K27me3, per-stage bigWig) -----------
+  chip_bigwigs:
+    Dome:
+      H3K4me3:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K4me3/S15_Dome_K4me3_REP1.bw"     # [hub]
+      H3K27ac:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27ac/S15_Dome_K27ac_REP1.bw"     # [hub]
+      H3K27me3: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27me3/S15_Dome_K27me3_REP1.bw"   # [hub]
+    Shield:
+      H3K4me3:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K4me3/S19_Shield_K4me3_REP1.bw"
+      H3K27ac:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27ac/S19_Shield_K27ac_REP1.bw"
+      H3K27me3: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27me3/S19_Shield_K27me3_REP1.bw"
+    Esomites:
+      H3K4me3:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K4me3/S23_EarlySom_K4me3_REP1.bw"
+      H3K27ac:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27ac/S23_EarlySom_K27ac_REP1.bw"
+      # EarlySom K27me3 only has REP2 on the hub; swap when re-hosted.
+      H3K27me3: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27me3/S23_EarlySom_K27me3_REP2.bw"
+    Msomites:
+      H3K4me3:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K4me3/S27_MidSom_K4me3_REP1.bw"
+      H3K27ac:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27ac/S27_MidSom_K27ac_REP1.bw"
+      H3K27me3: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27me3/S27_MidSom_K27me3_REP1.bw"
+    Lsomites:
+      H3K4me3:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K4me3/S28_LateSom_K4me3_REP1.bw"
+      H3K27ac:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27ac/S28_LateSom_K27ac_REP1.bw"
+      H3K27me3: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27me3/S28_LateSom_K27me3_REP1.bw"
+    PreHatch:
+      H3K4me3:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K4me3/S33_Prehatch_K4me3_REP1.bw"
+      H3K27ac:  "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27ac/S33_Prehatch_K27ac_REP1.bw"
+      H3K27me3: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChIPseq/K27me3/S33_Prehatch_K27me3_REP1.bw"
+
+  # --- Conservation ---------------------------------------------------------
+  phastcons_bigwig:
+    "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/CompGen/carp_croage_phastCons.bw"             # [hub]
+
+  # --- CAGE -----------------------------------------------------------------
+  cage_rds:
+    "http://data.genereg.net/damir/CarpDevMaps/carpCAGEexp.rds"                                                # [depot]
+
+  # --- Annotation & genome --------------------------------------------------
+  annotation_gtf_carp:
+    "https://ftp.ensembl.org/pub/release-113/gtf/cyprinus_carpio_carpio/Cyprinus_carpio_carpio.Cypcar_WagV4.0.113.gtf.gz"  # [public]
+  subgenome_xlsx:
+    "http://data.genereg.net/damir/CarpDevMaps/CarpChromosomeSubgenomes.xlsx"                                  # [depot]
+
+  # --- PADRE count matrices -------------------------------------------------
+  padres_counts:
+    "http://data.genereg.net/damir/CarpDevMaps/consensus_padresPermissive.featureCounts.txt"                   # [depot]
+  projection_counts:
+    "http://data.genereg.net/damir/CarpDevMaps/consensus_projections_merged.featureCounts.txt"                 # [depot]
+  consensus_peak_counts:
+    "http://data.genereg.net/damir/CarpDevMaps/consensus_peaks.mRp.clN.featureCounts.txt"                      # [depot]
+  # Gene-level featureCounts across the 6 stages, used by the Results §Fig 2
+  # LRT-across-stages script. 38,114 annotated carp genes.
+  gene_counts_featurecounts:
+    "http://data.genereg.net/damir/CarpDevMaps/gene_counts.featureCounts.txt"                                  # [depot]
+
+  # --- Preprocessing intermediates (cached so figure scripts can skip them) -
+  padres_classes_rdata:
+    "http://data.genereg.net/damir/CarpDevMaps/padres_classes.RData"                                           # [depot]
+  df_proj_rdata:
+    "http://data.genereg.net/damir/CarpDevMaps/df_proj.RData"                                                  # [depot]
+  gr_homology_rds:
+    "http://data.genereg.net/damir/CarpDevMaps/GR_homology.rds"                                                # [depot]
+  peaks_homology_rds:
+    "http://data.genereg.net/damir/CarpDevMaps/peaks_homology.rds"                                             # [depot]
+  padres_rdata:
+    "http://data.genereg.net/damir/CarpDevMaps/padres.RData"                                                   # [depot]
+  go_env_rdata:
+    "http://data.genereg.net/damir/CarpDevMaps/GO_env.RData"                                                   # [depot]
+  mirror_enh_rds:
+    "http://data.genereg.net/damir/CarpDevMaps/mirror_data_enh.rds"                                            # [depot]
+  mirror_tss_rds:
+    "http://data.genereg.net/damir/CarpDevMaps/mirror_data_tss.rds"                                            # [depot]
+  res_all_enh_rdata:
+    "http://data.genereg.net/damir/CarpDevMaps/res_all_enh.RData"                                              # [depot]
+  res_all_tss_rdata:
+    "http://data.genereg.net/damir/CarpDevMaps/res_all_tss.RData"                                              # [depot]
+
+  # --- Projections ----------------------------------------------------------
+  a_to_b_bed:    "http://data.genereg.net/damir/CarpDevMaps/aPeaksToB.bed"                                     # [depot]
+  b_to_a_bed:    "http://data.genereg.net/damir/CarpDevMaps/bPeaksToA.bed"                                     # [depot]
+  a_to_zf_bed:   "http://data.genereg.net/damir/CarpDevMaps/aPeaksToZf.bed"                                    # [depot]
+  b_to_zf_bed:   "http://data.genereg.net/damir/CarpDevMaps/bPeaksToZf.bed"                                    # [depot]
+  a_all_fields_tsv: "http://data.genereg.net/damir/CarpDevMaps/a_all_fields.tsv"                               # [depot]
+  b_all_fields_tsv: "http://data.genereg.net/damir/CarpDevMaps/b_all_fields.tsv"                               # [depot]
+
+  # --- LiftOver chains (preprocessing only) --------------------------------
+  liftover_a_to_b:
+    "http://data.genereg.net/damir/CarpDevMaps/a_to_b.stitched.liftOver"                                       # [depot]
+  liftover_b_to_a:
+    "http://data.genereg.net/damir/CarpDevMaps/b_to_a.stitched.liftOver"                                       # [depot]
+  liftover_carp_to_zf:
+    "http://data.genereg.net/damir/CarpDevMaps/Carp.Zebrafish.stiched.liftOver"                                # [depot]
+
+  # --- Zebrafish tracks (Figure 5c / 5d) ------------------------------------
+  zf_atac_mid_bigwig:
+    "https://danio-code-dcc.genereg.net/files/annotated_files/ATAC-seq/DCD000152BS/ATAC-seq_Skarmeta_Lab_0001AS.DCD000395SQ.danRer11.USERpanosfirbas.R1.merged.filt.tn5.rpm.signal.bigwig"   # [public]
+  zf_prim5_cpadres_bed:
+    "http://data.genereg.net/damir/prim5_cPADREs.bed"                                                          # [public]
+
+  # --- Counts-calculation inputs --------------------------------------------
+  # Kept in-repo because they are small intermediate artefacts produced by the
+  # counts pipeline; mirror under [depot] for reproducibility.
+  padres_proj_counts:
+    "countsCalculation/padres_projections_reps.featureCounts.txt"
+  all_projections_bed:
+    "countsCalculation/all_projections.bed"
+  all_projections_saf:
+    "countsCalculation/all_projections.saf"
+
+  # --- Cached summary TSVs (local; populated from the repo root files) -----
+  # Used when `params$use_cached_summary` is true, or when a figure script
+  # wants to avoid re-doing heavy computations.
+  cached_figure4b_totals:     "Figure4b_totals.tsv"
+  cached_figure4d_jsd_heatmap: "Figure4d_JSD_heatmap.tsv"
+  cached_figure4e_jsd_div:    "Figure4e_JSD_divergence.tsv"
+  cached_figure4f_homeologous: "Figure4f_homeologous_PADREs_regions.tsv"
+  cached_figure5b_bar_chart:  "Figure5_bar_chart.tsv"
+
+###############################################################################
+# Analysis parameters
+###############################################################################
+params:
+  fdr_threshold:      0.05
+  lfc_threshold:      1
+  random_seed:        42
+  dev_stages:         ["Dome", "Shield", "Esomites", "Msomites", "Lsomites", "PreHatch"]
+  subgenomes:         ["A", "B"]
+  chromhmm_states:    ["EnhA", "OpenChr", "TssA1", "TssA2", "TssFlank2",
+                       "TssFlank1", "Bival", "PrC", "Quies", "EnhFlank"]
+  # When true, figure scripts that support it read cached summary TSVs instead
+  # of recomputing from raw counts — keeps the repo runnable on a laptop
+  # without network access.
+  use_cached_summary: false
+  # Figure 4f binomial GLM bootstrap
+  fig4f_bootstrap_iters: 10000
+  # Heatmap/metaplot winsorization upper quantile
+  winsorize_upper:    0.99

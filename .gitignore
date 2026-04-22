@@ -1,0 +1,35 @@
+# Cached inputs fetched by resolve_input()
+data/_cache/
+!data/_cache/.gitkeep
+
+# Regenerated outputs
+results/figures/*
+results/tables/*
+!results/figures/.gitkeep
+!results/tables/.gitkeep
+
+# R session artefacts
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+*.Rproj.user/
+
+# renv
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/staging/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Office lock files
+~$*.pptx
+~$*.docx
+~$*.xlsx
