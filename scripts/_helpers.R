@@ -39,6 +39,9 @@ resolve_input <- function(x, refresh = FALSE) {
     dest <- file.path(.cache_dir(), fname)
     if (!file.exists(dest) || refresh) {
       message("[resolve_input] downloading ", x, " -> ", dest)
+      old_timeout <- getOption("timeout")
+      options(timeout = max(old_timeout, 3600))
+      on.exit(options(timeout = old_timeout), add = TRUE)
       utils::download.file(x, dest, mode = "wb", quiet = TRUE)
     }
     return(dest)

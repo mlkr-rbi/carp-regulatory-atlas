@@ -29,11 +29,11 @@ set.seed(params$params$random_seed)
 STAGES    <- params$params$dev_stages
 USE_CACHE <- isTRUE(params$params$use_cached_summary)
 
-HOMOLOGY_LEVELS  <- c("Orthologous and homologous PADREs",
+HOMOLOGY_LEVELS  <- c("Orthologous and homeologous PADREs",
                       "Orthologous PADREs",
                       "Orthologous regions",
                       "Non-orthologous PADREs")
-HOMOLOGY_COLOURS <- c(`Orthologous and homologous PADREs` = "#33A02C",
+HOMOLOGY_COLOURS <- c(`Orthologous and homeologous PADREs` = "#33A02C",
                       `Orthologous PADREs`                = "#1F78B4",
                       `Orthologous regions`               = "#FF7F00",
                       `Non-orthologous PADREs`            = "#6A3D9A")
@@ -42,7 +42,7 @@ SUBGENOME_COLOURS <- c(`A > B` = "#a18eb0", `B > A` = "#88b4aa")
 relabel_zf_homology <- function(tag) {
   dplyr::case_when(
     tag == "NotProjectedZf" ~ "Non-orthologous PADREs",
-    tag == "OverlapCarpZf"  ~ "Orthologous and homologous PADREs",
+    tag == "OverlapCarpZf"  ~ "Orthologous and homeologous PADREs",
     tag == "OverlapZf"      ~ "Orthologous PADREs",
     tag == "ProjectedZf"    ~ "Orthologous regions",
     TRUE ~ NA_character_
@@ -134,7 +134,7 @@ print(
       "Non-orthologous PADREs"            = "Non-orthologous PADREs")) +
     labs(x = "Difference (B% - A%)", y = NULL, fill = NULL) +
     theme_classic() +
-    theme(axis.text.y  = element_blank(),
+    theme(#axis.text.y  = element_blank(),
           axis.title.x = element_text(size = 10),
           legend.position = "bottom",
           legend.key.size = unit(0.5, "cm"))
@@ -243,8 +243,8 @@ if (USE_CACHE && is.null(peaks_homology)) {
     ScoreMatrixList(list(matrix_a_peaks, matrix_a_proj)))
   matrices_b <- intersectScoreMatrixList(
     ScoreMatrixList(list(matrix_b_peaks, matrix_b_proj)))
-  names(matrices_a) <- c("A signal", "Zf signal")
-  names(matrices_b) <- c("B signal", "Zf signal")
+  names(matrices_a) <- c("A PADREs", "Zf orthologous")
+  names(matrices_b) <- c("B PADREs", "Zf orthologous")
 
   group_by_homology <- function(mats, proj_gr) {
     grp <- proj_gr$homology[as.integer(rownames(mats[[2]]))]
@@ -256,7 +256,7 @@ if (USE_CACHE && is.null(peaks_homology)) {
   }
 
   insert_separators <- function(mats, group) {
-    idx_a <- which(group == "Orthologous and homologous PADREs")
+    idx_a <- which(group == "Orthologous and homeologous PADREs")
     idx_b <- which(group == "Orthologous PADREs")
     idx_c <- which(group == "Orthologous regions")
     idx_d <- which(group == "Non-orthologous PADREs")
@@ -279,14 +279,14 @@ if (USE_CACHE && is.null(peaks_homology)) {
     class(mat_list) <- "ScoreMatrixList"
 
     new_group <- factor(
-      c(rep("Orthologous and homologous PADREs", length(idx_a)),
+      c(rep("Orthologous and homeologous PADREs", length(idx_a)),
         rep("line1", n_line),
         rep("Orthologous PADREs",                length(idx_b)),
         rep("line2", n_line),
         rep("Orthologous regions",               length(idx_c)),
         rep("gap", n_gap),
         rep("Non-orthologous PADREs",            length(idx_d))),
-      levels = c("Orthologous and homologous PADREs", "line1",
+      levels = c("Orthologous and homeologous PADREs", "line1",
                  "Orthologous PADREs", "line2",
                  "Orthologous regions", "gap",
                  "Non-orthologous PADREs"))
@@ -296,7 +296,7 @@ if (USE_CACHE && is.null(peaks_homology)) {
 
   sep_colours <- c(HOMOLOGY_COLOURS,
                    line1 = "black", line2 = "black", gap = "white")[
-    c("Orthologous and homologous PADREs", "line1",
+    c("Orthologous and homeologous PADREs", "line1",
       "Orthologous PADREs", "line2",
       "Orthologous regions", "gap",
       "Non-orthologous PADREs")]
@@ -347,31 +347,31 @@ if (USE_CACHE && is.null(peaks_homology)) {
   plot_score_plot(grp_b, figure_path("figure_5c_subgenomeB_scoreplot.pdf"))
 }
 
-# --- 5D: browser coordinates (Gviz replacement) -------------------------------
+# --- 5D: browser coordinates (Gviz replacement) ------------------------------- Needs to be updated with new screen shots
 # Each row names one track to load for comparison. See the README for the
 # full list of recommended public URLs; these are echoed into the TSV so the
 # file is self-contained.
 
-browser_coords <- tibble::tribble(
-  ~panel,     ~genome,                                    ~chromosome,          ~start,      ~end,       ~gene,   ~transcript,              ~strand,
-  "Figure 5D","Cyprinus_carpio_carpio.Cypcar_WagV4.0 (A)","CAJNDQ010000044.1",  17418708L,   17450509L,   "SOX2",  "ENSCCRG00000081265",    "+",
-  "Figure 5D","Cyprinus_carpio_carpio.Cypcar_WagV4.0 (B)","CAJNDQ010000006.1",   4046200L,    4076268L,   "SOX2",  "ENSCCRG00000054914",    "+",
-  "Figure 5D","Danio_rerio.GRCz11",                        "22",                37320896L,   37351967L,   "sox2",  "ENSDART00000104493",    "+"
-)
-write_tsv(browser_coords, table_path("figure_5d_browser_coordinates.tsv"))
-
-recommended_tracks <- tibble::tribble(
-  ~genome,                                    ~track,                                                ~url,
-  "Cyprinus_carpio_carpio.Cypcar_WagV4.0",    "Mid somites ATAC (REP1) bigWig",                      params$inputs$atac_bigwigs$Msomites,
-  "Cyprinus_carpio_carpio.Cypcar_WagV4.0",    "Mid somites ChromHMM dense bigBed",                   params$inputs$chromhmm_dense_bb$Msomites,
-  "Cyprinus_carpio_carpio.Cypcar_WagV4.0",    "Mid somites PADRE bigBed",                            params$inputs$padres_bb$Msomites,
-  "Cyprinus_carpio_carpio.Cypcar_WagV4.0",    "Ensembl 113 GTF",                                     params$inputs$annotation_gtf_carp,
-  "Danio_rerio.GRCz11",                       "prim-5 ZF ATAC bigWig (Skarmeta Lab)",                params$inputs$zf_atac_mid_bigwig,
-  "Danio_rerio.GRCz11",                       "prim-5 ZF cPADREs BED",                               params$inputs$zf_prim5_cpadres_bed
-)
-write_tsv(recommended_tracks, table_path("figure_5d_recommended_tracks.tsv"))
-
-message("Figure 5D browser coordinates written; load the regions above in ",
-        "UCSC/IGV together with the tracks in figure_5d_recommended_tracks.tsv.")
+#browser_coords <- tibble::tribble(
+#  ~panel,     ~genome,                                    ~chromosome,          ~start,      ~end,       ~gene,   ~transcript,              ~strand,
+#  "Figure 5D","Cyprinus_carpio_carpio.Cypcar_WagV4.0 (A)","CAJNDQ010000044.1",  17418708L,   17450509L,   "SOX2",  "ENSCCRG00000081265",    "+",
+#  "Figure 5D","Cyprinus_carpio_carpio.Cypcar_WagV4.0 (B)","CAJNDQ010000006.1",   4046200L,    4076268L,   "SOX2",  "ENSCCRG00000054914",    "+",
+#  "Figure 5D","Danio_rerio.GRCz11",                        "22",                37320896L,   37351967L,   "sox2",  "ENSDART00000104493",    "+"
+#)
+#write_tsv(browser_coords, table_path("figure_5d_browser_coordinates.tsv"))
+#
+#recommended_tracks <- tibble::tribble(
+#  ~genome,                                    ~track,                                                ~url,
+#  "Cyprinus_carpio_carpio.Cypcar_WagV4.0",    "Mid somites ATAC (REP1) bigWig",                      params$inputs$atac_bigwigs$Msomites,
+#  "Cyprinus_carpio_carpio.Cypcar_WagV4.0",    "Mid somites ChromHMM dense bigBed",                   params$inputs$chromhmm_dense_bb$Msomites,
+#  "Cyprinus_carpio_carpio.Cypcar_WagV4.0",    "Mid somites PADRE bigBed",                            params$inputs$padres_bb$Msomites,
+#  "Cyprinus_carpio_carpio.Cypcar_WagV4.0",    "Ensembl 113 GTF",                                     params$inputs$annotation_gtf_carp,
+#  "Danio_rerio.GRCz11",                       "prim-5 ZF ATAC bigWig (Skarmeta Lab)",                params$inputs$zf_atac_mid_bigwig,
+#  "Danio_rerio.GRCz11",                       "prim-5 ZF cPADREs BED",                               params$inputs$zf_prim5_cpadres_bed
+#)
+#write_tsv(recommended_tracks, table_path("figure_5d_recommended_tracks.tsv"))
+#
+#message("Figure 5D browser coordinates written; load the regions above in ",
+#        "UCSC/IGV together with the tracks in figure_5d_recommended_tracks.tsv.")
 
 print_session_info()

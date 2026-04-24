@@ -25,8 +25,8 @@ STAGE_LABELS <- c("Dome", "Early somitogenesis", "Late somitogenesis",
 relabel_homology <- function(homology) {
   dplyr::case_when(
     homology %in% c("Reciprocal overlap",
-                    "Projected with overlap")    ~ "Homologous PADREs",
-    homology == "Projected without overlap"      ~ "Homologous regions",
+                    "Projected with overlap")    ~ "Homeologous PADREs",
+    homology == "Projected without overlap"      ~ "Homeologous regions",
     homology == "Not projected"                  ~ "Singleton PADREs",
     TRUE ~ NA_character_
   )
@@ -49,12 +49,12 @@ homo_df <- gr_homology %>%
 
 # --- Volcano plotter ---------------------------------------------------------
 make_volcano <- function(results, stage_name, subtitle) {
-  key_colour <- ifelse(results$homology == "Homologous PADREs",  "#33A02C",
-                ifelse(results$homology == "Homologous regions", "#1F78B4",
+  key_colour <- ifelse(results$homology == "Homeologous PADREs",  "#33A02C",
+                ifelse(results$homology == "Homeologous regions", "#1F78B4",
                        "black"))
   key_colour[is.na(key_colour)] <- "grey"
-  names(key_colour)[key_colour == "#33A02C"] <- "Homologous PADREs"
-  names(key_colour)[key_colour == "#1F78B4"] <- "Homologous regions"
+  names(key_colour)[key_colour == "#33A02C"] <- "Homeologous PADREs"
+  names(key_colour)[key_colour == "#1F78B4"] <- "Homeologous regions"
 
   EnhancedVolcano(results,
                   lab = rep("", nrow(results)),

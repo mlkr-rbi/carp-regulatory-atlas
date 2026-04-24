@@ -28,22 +28,12 @@ set.seed(params$params$random_seed)
 
 STAGES <- params$params$dev_stages
 STATES <- params$params$chromhmm_states
-state_index_to_name <- setNames(STATES, as.character(seq_along(STATES)))
 
-state_order_priority <- c(10, 9, 8, 3, 2, 1, 7, 6, 4, 5)
-
-assign_state_labels <- function(peaks_gr, stage_segs) {
-  state_list <- split(stage_segs, stage_segs$name)
-  state_list <- state_list[intersect(STATES[state_order_priority],
-                                    names(state_list))]
-  labels <- character(length(peaks_gr))
-  for (state_name in names(state_list)) {
-    hit <- overlapsAny(peaks_gr, state_list[[state_name]])
-    labels[hit] <- state_name
+fWrap <- function(peaks, segments) {
+  function(x, y) {
+    x[peaks %over% segments[[y]]] <- y
+    x
   }
-  tmp <- peaks_gr
-  tmp$name <- labels
-  tmp
 }
 
 # --- Ensembl TxDb ------------------------------------------------------------
@@ -54,9 +44,10 @@ txdb_carp <- makeTxDbFromGFF(resolve_input(params$inputs$annotation_gtf_carp))
 chromhmm_paths <- resolve_inputs(params$inputs$chromhmm_dense_bb)
 chromhmm_segs <- lapply(chromhmm_paths, import)
 names(chromhmm_segs) <- paste0(names(chromhmm_segs), "_10")
-chromhmm_segs <- lapply(chromhmm_segs, function(segs) {
-  segs$name <- as.vector(state_index_to_name[as.character(segs$name)])
-  segs
+
+chromHMMSegmentsList <- lapply(chromhmm_segs, function(x) split(x, x$name))
+chromHMMSegmentsList <- lapply(chromHMMSegmentsList, function(x) {
+  x[STATES[c(9, 8, 7, 2, 10, 1, 6, 5, 3, 4)]]
 })
 
 padre_counts <- read_tsv(resolve_input(params$inputs$padres_counts),
@@ -65,7 +56,17 @@ subgenome_of <- load_subgenome_map(resolve_input(params$inputs$subgenome_xlsx))
 padre_counts <- padre_counts %>% mutate(subgenome = subgenome_of(.data$Chr))
 peaks <- makeGRangesFromDataFrame(padre_counts, keep.extra.columns = TRUE)
 
-padres <- lapply(chromhmm_segs, assign_state_labels, peaks_gr = peaks)
+padres <- lapply(names(chromHMMSegmentsList), function(nm) {
+  labels <- purrr::reduce(
+    names(chromHMMSegmentsList[[nm]]),
+    fWrap(peaks, chromHMMSegmentsList[[nm]]),
+    .init = vector(mode = "character", length = length(peaks))
+  )
+  tmp <- peaks
+  tmp$name <- labels
+  tmp
+})
+names(padres) <- names(chromHMMSegmentsList)
 
 # --- CAGE tag clusters -------------------------------------------------------
 cage_obj <- readRDS(resolve_input(params$inputs$cage_rds))

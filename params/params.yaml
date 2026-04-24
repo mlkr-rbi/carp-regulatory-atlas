@@ -8,41 +8,41 @@
 # To switch to fully offline mode, download the files listed here into `data/`
 # (or anywhere on disk) and replace the URL strings with the matching local
 # paths. No script changes are needed.
-#
+# 
 # Tag legend in the comments:
 #   [hub]     hosted on the Carp UCSC track hub
 #             https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/
 #   [depot]   hosted (or to be hosted) at
-#             http://data.genereg.net/damir/CarpDevMaps/
+#             http://zel.irb.hr/PublicFiles/CarpDevMaps/
 #   [public]  hosted on another public mirror (Ensembl, danio-code, zel.irb.hr)
 ###############################################################################
 
 trackhub_base: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1"
-depot_base:    "http://data.genereg.net/damir/CarpDevMaps"
+depot_base:    "http://zel.irb.hr/PublicFiles/CarpDevMaps"
 
 inputs:
 
   # --- ChromHMM model & segmentation ----------------------------------------
   chromhmm_emissions:
-    "http://data.genereg.net/damir/CarpDevMaps/emissions_10.txt"          # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/emissions_10.txt"          # [depot]
 
   # ChromHMM dense segmentation per stage (bigBed 9 on the hub).
   chromhmm_dense_bb:
-    Dome:     "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S15_CRHMMdense.bb"   # [hub]
-    Shield:   "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S19_CRHMMdense.bb"   # [hub]
-    Esomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S23_CRHMMdense.bb"   # [hub]
-    Msomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S27_CRHMMdense.bb"   # [hub]
-    Lsomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S28_CRHMMdense.bb"   # [hub]
-    PreHatch: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S33_CRHMMdense.bb"   # [hub]
+    Dome:     "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S15_Dome_CRHMMdense.bb"   # [hub]
+    Shield:   "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S19_Shield_CRHMMdense.bb"   # [hub]
+    Esomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S23_EarlySom_CRHMMdense.bb"   # [hub]
+    Msomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S27_MidSom_CRHMMdense.bb"   # [hub]
+    Lsomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S28_LateSom_CRHMMdense.bb"   # [hub]
+    PreHatch: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/CRHMM/S33_Prehatch_CRHMMdense.bb"   # [hub]
 
   # Per-stage PADRE calls (bigBed on the hub).
   padres_bb:
-    Dome:     "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S15_PADREs.bb"      # [hub]
-    Shield:   "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S19_PADREs.bb"      # [hub]
-    Esomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S23_PADREs.bb"      # [hub]
-    Msomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S27_PADREs.bb"      # [hub]
-    Lsomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S28_PADREs.bb"      # [hub]
-    PreHatch: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S33_PADREs.bb"      # [hub]
+    Dome:     "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S15_Dome_PADREs.bb"      # [hub]
+    Shield:   "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S19_Shield_PADREs.bb"      # [hub]
+    Esomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S23_EarlySom_PADREs.bb"      # [hub]
+    Msomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S27_MidSom_PADREs.bb"      # [hub]
+    Lsomites: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S28_LateSom_PADREs.bb"      # [hub]
+    PreHatch: "https://trackhub2.genereg.net/Carp_hub/GCA_905221575.1/bbi/ChromHMM/PADREs/S33_Prehatch_PADREs.bb"      # [hub]
 
   # --- ATAC-seq (per-stage merged-library bigWig) ---------------------------
   # Scripts originally read nf-core `*.mLb.clN.bigWig` files; hub exposes
@@ -89,63 +89,63 @@ inputs:
 
   # --- CAGE -----------------------------------------------------------------
   cage_rds:
-    "http://data.genereg.net/damir/CarpDevMaps/carpCAGEexp.rds"                                                # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/carpCAGEexp.rds"                                                # [depot]
 
   # --- Annotation & genome --------------------------------------------------
   annotation_gtf_carp:
     "https://ftp.ensembl.org/pub/release-113/gtf/cyprinus_carpio_carpio/Cyprinus_carpio_carpio.Cypcar_WagV4.0.113.gtf.gz"  # [public]
   subgenome_xlsx:
-    "http://data.genereg.net/damir/CarpDevMaps/CarpChromosomeSubgenomes.xlsx"                                  # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/CarpChromosomeSubgenomes.xlsx"                                  # [depot]
 
   # --- PADRE count matrices -------------------------------------------------
   padres_counts:
-    "http://data.genereg.net/damir/CarpDevMaps/consensus_padresPermissive.featureCounts.txt"                   # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/consensus_padresPermissive.featureCounts.txt"                   # [depot]
   projection_counts:
-    "http://data.genereg.net/damir/CarpDevMaps/consensus_projections_merged.featureCounts.txt"                 # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/consensus_projections_merged.featureCounts.txt"                 # [depot]
   consensus_peak_counts:
-    "http://data.genereg.net/damir/CarpDevMaps/consensus_peaks.mRp.clN.featureCounts.txt"                      # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/consensus_peaks.mRp.clN.featureCounts.txt"                      # [depot]
   # Gene-level featureCounts across the 6 stages, used by the Results §Fig 2
   # LRT-across-stages script. 38,114 annotated carp genes.
-  gene_counts_featurecounts:
-    "http://data.genereg.net/damir/CarpDevMaps/gene_counts.featureCounts.txt"                                  # [depot]
+  #gene_counts_featurecounts:
+  #  "http://zel.irb.hr/PublicFiles/CarpDevMaps/gene_counts.featureCounts.txt"  # Needs to be added                                # [depot]
 
   # --- Preprocessing intermediates (cached so figure scripts can skip them) -
   padres_classes_rdata:
-    "http://data.genereg.net/damir/CarpDevMaps/padres_classes.RData"                                           # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/padres_classes.RData"                                           # [depot]
   df_proj_rdata:
-    "http://data.genereg.net/damir/CarpDevMaps/df_proj.RData"                                                  # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/df_proj.RData"                                                  # [depot]
   gr_homology_rds:
-    "http://data.genereg.net/damir/CarpDevMaps/GR_homology.rds"                                                # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/GR_homology.rds"                                                # [depot]
   peaks_homology_rds:
-    "http://data.genereg.net/damir/CarpDevMaps/peaks_homology.rds"                                             # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/peaks_homology.rds"                                             # [depot]
   padres_rdata:
-    "http://data.genereg.net/damir/CarpDevMaps/padres.RData"                                                   # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/padres.RData"                                                   # [depot]
   go_env_rdata:
-    "http://data.genereg.net/damir/CarpDevMaps/GO_env.RData"                                                   # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/GO_env.RData"                                                   # [depot]
   mirror_enh_rds:
-    "http://data.genereg.net/damir/CarpDevMaps/mirror_data_enh.rds"                                            # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/mirror_data_enh.rds"                                            # [depot]
   mirror_tss_rds:
-    "http://data.genereg.net/damir/CarpDevMaps/mirror_data_tss.rds"                                            # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/mirror_data_tss.rds"                                            # [depot]
   res_all_enh_rdata:
-    "http://data.genereg.net/damir/CarpDevMaps/res_all_enh.RData"                                              # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/res_all_enh.RData"                                              # [depot]
   res_all_tss_rdata:
-    "http://data.genereg.net/damir/CarpDevMaps/res_all_tss.RData"                                              # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/res_all_tss.RData"                                              # [depot]
 
   # --- Projections ----------------------------------------------------------
-  a_to_b_bed:    "http://data.genereg.net/damir/CarpDevMaps/aPeaksToB.bed"                                     # [depot]
-  b_to_a_bed:    "http://data.genereg.net/damir/CarpDevMaps/bPeaksToA.bed"                                     # [depot]
-  a_to_zf_bed:   "http://data.genereg.net/damir/CarpDevMaps/aPeaksToZf.bed"                                    # [depot]
-  b_to_zf_bed:   "http://data.genereg.net/damir/CarpDevMaps/bPeaksToZf.bed"                                    # [depot]
-  a_all_fields_tsv: "http://data.genereg.net/damir/CarpDevMaps/a_all_fields.tsv"                               # [depot]
-  b_all_fields_tsv: "http://data.genereg.net/damir/CarpDevMaps/b_all_fields.tsv"                               # [depot]
+  a_to_b_bed:    "http://zel.irb.hr/PublicFiles/CarpDevMaps/aPeaksToB.bed"                                     # [depot]
+  b_to_a_bed:    "http://zel.irb.hr/PublicFiles/CarpDevMaps/bPeaksToA.bed"                                     # [depot]
+  a_to_zf_bed:   "http://zel.irb.hr/PublicFiles/CarpDevMaps/aPeaksToZf.bed"                                     # [depot]
+  b_to_zf_bed:   "http://zel.irb.hr/PublicFiles/CarpDevMaps/bPeaksToZf.bed"                                    # [depot]
+  a_all_fields_tsv: "http://zel.irb.hr/PublicFiles/CarpDevMaps/a_all_fields.tsv"                               # [depot]
+  b_all_fields_tsv: "http://zel.irb.hr/PublicFiles/CarpDevMaps/b_all_fields.tsv"                               # [depot]
 
   # --- LiftOver chains (preprocessing only) --------------------------------
   liftover_a_to_b:
-    "http://data.genereg.net/damir/CarpDevMaps/a_to_b.stitched.liftOver"                                       # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/a_to_b.stitched.liftOver"                                       # [depot]
   liftover_b_to_a:
-    "http://data.genereg.net/damir/CarpDevMaps/b_to_a.stitched.liftOver"                                       # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/b_to_a.stitched.liftOver"                                       # [depot]
   liftover_carp_to_zf:
-    "http://data.genereg.net/damir/CarpDevMaps/Carp.Zebrafish.stiched.liftOver"                                # [depot]
+    "http://zel.irb.hr/PublicFiles/CarpDevMaps/Carp.Zebrafish.stiched.liftOver"                                # [depot]
 
   # --- Zebrafish tracks (Figure 5c / 5d) ------------------------------------
   zf_atac_mid_bigwig:

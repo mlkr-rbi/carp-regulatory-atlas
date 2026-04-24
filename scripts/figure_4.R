@@ -42,36 +42,27 @@ SUBGENOME_COLOURS <- c(A = "#a18eb0", B = "#88b4aa")
 HOMOLOGY_COLOURS  <- c(`Homeologous PADREs`  = "#33A02C",
                        `Homeologous regions` = "#1F78B4",
                        `Singleton PADREs`    = "#FF7F00")
-PROJ_COLOURS      <- c(`Homologous PADREs`   = "#33A02C",
-                       `Homologous regions`  = "#1F78B4",
+PROJ_COLOURS      <- c(`Homeologous PADREs`   = "#33A02C",
+                       `Homeologous regions`  = "#1F78B4",
                        `Singleton PADREs`    = "#FF7F00")
 
-state_index_to_name <- setNames(STATES, as.character(seq_along(STATES)))
-
 # --- Helper: assign ChromHMM state labels to PADREs ---------------------------
-# The "last state to overlap wins" convention preserves the behaviour of the
-# legacy purrr::reduce() loop at line 710 of Figure4_v3.r.
-state_order_priority <- c(10, 9, 8, 3, 2, 1, 7, 6, 4, 5)
-
-assign_state_labels <- function(peaks_gr, stage_segs) {
-  state_list <- split(stage_segs, stage_segs$name)
-  state_list <- state_list[intersect(STATES[state_order_priority],
-                                    names(state_list))]
-  labels <- character(length(peaks_gr))
-  for (state_name in names(state_list)) {
-    hit <- overlapsAny(peaks_gr, state_list[[state_name]])
-    labels[hit] <- state_name
+# Matches figure_3.R exactly: fWrap + purrr::reduce, last state wins.
+# Indices c(9,8,7,2,10,1,6,5,3,4) on STATES string names replicate the
+# original script's c(10,9,8,3,2,1,7,6,4,5) on alphabetically-sorted
+# numeric labels "1","10","2",...,"9".
+fWrap <- function(peaks, segments) {
+  function(x, y) {
+    x[peaks %over% segments[[y]]] <- y
+    x
   }
-  tmp <- peaks_gr
-  tmp$name <- labels
-  tmp
 }
 
 relabel_homology <- function(homology) {
   dplyr::case_when(
     homology %in% c("Reciprocal overlap",
-                    "Projected with overlap")    ~ "Homologous PADREs",
-    homology == "Projected without overlap"      ~ "Homologous regions",
+                    "Projected with overlap")    ~ "Homeologous PADREs",
+    homology == "Projected without overlap"      ~ "Homeologous regions",
     homology == "Not projected"                  ~ "Singleton PADREs",
     TRUE ~ NA_character_
   )
@@ -223,8 +214,8 @@ matrices_A <- intersectScoreMatrixList(
   ScoreMatrixList(list(matrix_a_peaks, matrix_a_proj)))
 matrices_B <- intersectScoreMatrixList(
   ScoreMatrixList(list(matrix_b_peaks, matrix_b_proj)))
-names(matrices_A) <- c("A signal", "B signal")
-names(matrices_B) <- c("B signal", "A signal")
+names(matrices_A) <- c("A PADREs", "B homeologous")
+names(matrices_B) <- c("B PADREs", "A homeologous")
 
 # Row groups are read off the intersected matrix rownames, which index into the
 # projection GRanges (the 2nd matrix in each list).
@@ -238,8 +229,8 @@ group_rows_by_projection <- function(mats, proj_gr, levs) {
 }
 
 insert_separators <- function(mats, group) {
-  hom_p_idx <- which(group == "Homologous PADREs")
-  hom_r_idx <- which(group == "Homologous regions")
+  hom_p_idx <- which(group == "Homeologous PADREs")
+  hom_r_idx <- which(group == "Homeologous regions")
   sing_idx  <- which(group == "Singleton PADREs")
 
   n_line <- max(5,   round(length(group) * 0.002))
@@ -258,21 +249,21 @@ insert_separators <- function(mats, group) {
   class(mat_list) <- "ScoreMatrixList"
 
   group_v2 <- factor(
-    c(rep("Homologous PADREs",  length(hom_p_idx)),
+    c(rep("Homeologous PADREs",  length(hom_p_idx)),
       rep("line",               n_line),
-      rep("Homologous regions", length(hom_r_idx)),
+      rep("Homeologous regions", length(hom_r_idx)),
       rep("gap",                n_gap),
       rep("Singleton PADREs",   length(sing_idx))),
-    levels = c("Homologous PADREs", "line",
-               "Homologous regions", "gap", "Singleton PADREs"))
+    levels = c("Homeologous PADREs", "line",
+               "Homeologous regions", "gap", "Singleton PADREs"))
 
   list(mats = mat_list, group = group_v2)
 }
 
 sep_colours <- c(PROJ_COLOURS,
                  line = "black",
-                 gap  = "white")[c("Homologous PADREs", "line",
-                                   "Homologous regions", "gap",
+                 gap  = "white")[c("Homeologous PADREs", "line",
+                                   "Homeologous regions", "gap",
                                    "Singleton PADREs")]
 
 plot_heatmap_panel <- function(mats_grouped, path) {
@@ -347,9 +338,9 @@ if (USE_CACHE) {
   chromhmm_paths <- resolve_inputs(params$inputs$chromhmm_dense_bb)
   chromhmm_segs  <- lapply(chromhmm_paths, import)
   names(chromhmm_segs) <- paste0(names(chromhmm_segs), "_10")
-  chromhmm_segs <- lapply(chromhmm_segs, function(segs) {
-    segs$name <- as.vector(state_index_to_name[as.character(segs$name)])
-    segs
+  chromHMMSegmentsList <- lapply(chromhmm_segs, function(x) split(x, x$name))
+  chromHMMSegmentsList <- lapply(chromHMMSegmentsList, function(x) {
+    x[STATES[c(9, 8, 7, 2, 10, 1, 6, 5, 3, 4)]]
   })
 
   padre_counts <- read_tsv(resolve_input(params$inputs$padres_counts),
@@ -357,7 +348,17 @@ if (USE_CACHE) {
     mutate(subgenome = subgenome_of(.data$Chr))
   peaks <- makeGRangesFromDataFrame(padre_counts, keep.extra.columns = TRUE)
 
-  padres_state <- lapply(chromhmm_segs, assign_state_labels, peaks_gr = peaks)
+  padres_state <- lapply(names(chromHMMSegmentsList), function(nm) {
+    labels <- purrr::reduce(
+      names(chromHMMSegmentsList[[nm]]),
+      fWrap(peaks, chromHMMSegmentsList[[nm]]),
+      .init = vector(mode = "character", length = length(peaks))
+    )
+    tmp <- peaks
+    tmp$name <- labels
+    tmp
+  })
+  names(padres_state) <- names(chromHMMSegmentsList)
 
   # Per-stage TPM + fold-enrichment matrix for peaks
   peak_meta <- as_tibble(mcols(peaks))
@@ -381,10 +382,10 @@ if (USE_CACHE) {
     mutate(across(contains("total"), ~ .x / mean(.x)))
   rownames(fe_peaks) <- fe_peaks$Geneid
   total_tpm <- fe_peaks %>%
-    select(contains("total")) %>%
-    rename_with(~ str_remove(., "_total$"))
+    dplyr::select(contains("total")) %>%
+    rename_with(~ str_remove(., "\\.mLb.*"))
   total_tpm <- total_tpm %>%
-    select(Late_blastula, Gastrula, Early_segmentation,
+    dplyr::select(Late_blastula, Gastrula, Early_segmentation,
            Mid_segmentation, Late_segmentation, Prehatching)
   colnames(total_tpm) <- STAGES
 
@@ -403,15 +404,24 @@ if (USE_CACHE) {
 
   projections <- makeGRangesFromDataFrame(proj_counts,
                                          keep.extra.columns = TRUE)
-  padres_proj_state <- lapply(chromhmm_segs, assign_state_labels,
-                              peaks_gr = projections)
+  padres_proj_state <- lapply(names(chromHMMSegmentsList), function(nm) {
+    labels <- purrr::reduce(
+      names(chromHMMSegmentsList[[nm]]),
+      fWrap(projections, chromHMMSegmentsList[[nm]]),
+      .init = vector(mode = "character", length = length(projections))
+    )
+    tmp <- projections
+    tmp$name <- labels
+    tmp
+  })
+  names(padres_proj_state) <- names(chromHMMSegmentsList)
 
   cre_sizes <- projections$Length
   tpm_projections <- as.data.frame(projections) %>%
     mutate(across(c(8:13), tpm)) %>%
     mutate(across(c(8:13), ~ .x / mean(.x)))
   rownames(tpm_projections) <- tpm_projections$Geneid
-  total_proj_tpm <- tpm_projections %>% select(contains("X"))
+  total_proj_tpm <- tpm_projections %>% dplyr::select(contains("X"))
   colnames(total_proj_tpm) <- STAGES
 
   # --- 4D: peak vs projection JSD heatmap ---
@@ -559,6 +569,8 @@ if (USE_CACHE) {
   mirror_enh <- readRDS(resolve_input(params$inputs$mirror_enh_rds))
   mirror_tss <- readRDS(resolve_input(params$inputs$mirror_tss_rds))
 
+
+
   summarise_mirror <- function(mirror, feature_label) {
     per_cat <- mirror %>%
       group_by(stage, subgenome, category) %>%
@@ -571,7 +583,7 @@ if (USE_CACHE) {
       mutate(perc = round(N / N_total * 100, 1)) %>%
       filter(category == "Less accessible chrom") %>%
       mutate(feature = feature_label) %>%
-      select(stage, subgenome, feature, N_total, perc)
+      dplyr::select(stage, subgenome, feature, N_total, perc)
   }
 
   totals <- bind_rows(
@@ -581,7 +593,7 @@ if (USE_CACHE) {
 }
 
 totals <- totals %>%
-  mutate(stage     = factor(stage,     levels = STAGES),
+  mutate(stage     = factor(canonicalise_stage(str_remove(stage, "^\\d+_")), levels = STAGES),
          subgenome = factor(subgenome, levels = c("A", "B")),
          feature   = factor(feature,   levels = c("Enhancers", "TSS")))
 levels(totals$stage) <- unname(STAGE_ABBR[STAGES])
@@ -618,7 +630,7 @@ fig4f_panel <- function(df, with_legend = FALSE) {
   list(bar = pA, area = pB)
 }
 
-enh_panels <- fig4f_panel(totals %>% filter(feature == "Enhancers"))
+enh_panels <- fig4f_panel(totals %>% filter(feature == "Enhancers")) 
 tss_panels <- fig4f_panel(totals %>% filter(feature == "TSS"))
 
 pdf(figure_path("figure_4f.pdf"), height = 6, width = 3.5)
