@@ -4,7 +4,7 @@ This file provides guidance to Claude (and Claude Code) when working with this r
 
 ## Project overview
 
-This repository contains the code and metadata required to reproduce every figure in the manuscript **Mapping of the non-coding functional elements in allotetraploid Cyprinus carpio embryo development reveals subgenome variation of transcription regulation**. The compiled manuscript PDF and the final published figures are included under `manuscript/` for reference. All analyses are driven from a single parameter file so that reviewers and readers can re-run any figure from scratch.
+This repository contains the code and metadata required to reproduce every figure in the manuscript **Mapping of the non-coding functional elements in allotetraploid Cyprinus carpio embryo development reveals subgenome variation of transcription regulation**. All analyses are driven from a single parameter file so that reviewers and readers can re-run any figure from scratch.
 
 ## Repository layout
 
@@ -12,22 +12,21 @@ This repository contains the code and metadata required to reproduce every figur
 .
 ├── CLAUDE.md                 # This file — guidance for Claude
 ├── README.md                 # User-facing setup and run instructions
-├── manuscript/
-│   ├── manuscript.pdf        # Final PDF of the paper
-│   └── figures/              # Final published figures (for visual comparison)
 ├── params/
 │   └── params.yaml           # All input file locations + analysis parameters
 ├── scripts/
-│   ├── _helpers.R            # Shared helpers (e.g. path resolver, theme)
-│   ├── figure_1.R            # One script per figure
-│   ├── figure_2.R
-│   ├── figure_3.R
-│   └── ...
+│   ├── _helpers.R            # Shared helpers (path resolver, themes, etc.)
+│   ├── figure_1.R            # One script per main figure
+│   ├── ...
+│   ├── sup_figure_3.R        # Supplementary figure scripts
+│   ├── ...
+│   └── stats/                # Statistical tests (bootstraps, GLMs, etc.)
+├── preprocessing/            # Scripts that generate intermediate data objects
+├── multiQCs/                 # MultiQC reports for ATAC-seq and RNA-seq
 ├── results/
-│   ├── figures/              # Generated plots (PDF preferred, PNG/SVG as needed)
-│   └── tables/               # Intermediate calculations, stats, supplementary tables
-├── data/                     # Optional local cache of input files (gitignored)
-└── renv.lock                 # Pinned R package versions (or environment.yml for Python)
+│   ├── figures/              # Generated plots (PDF preferred)
+│   └── tables/               # Stats outputs, supplementary tables
+└── data/                     # Optional local cache of input files (gitignored)
 ```
 
 ## Input data handling (online ↔ local)
@@ -133,6 +132,5 @@ The repo-level `README.md` (separate from this file) must contain:
 
 - Do not hardcode file paths in scripts.
 - Do not write outputs outside `results/`.
-- Do not modify `manuscript/` — that folder is a read-only record of the submitted version.
 - Do not introduce inter-script dependencies; move shared logic to `_helpers.R` instead.
 - Do not silently update package versions; any dependency change must be reflected in `renv.lock` and noted in the commit message.
